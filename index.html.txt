@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranza Atölyesi | Çelik Destekli Ahşap Ranza Sistemleri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAFAFA; color: #1E2022; }
+    .wheel-spin { transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- GİRİŞTE ŞEHİR SEÇİM MODALI -->
+  <div id="city-gate-modal" class="fixed inset-0 z-50 bg-[#1C1E21]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-100">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 bg-[#1C1E21] text-amber-400 rounded-2xl flex items-center justify-center font-extrabold text-xl">R</div>
+        <div>
+          <span class="block font-extrabold text-lg text-[#1C1E21] leading-none">RANZA ATÖLYESİ</span>
+          <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Ücretsiz Nakliye & Kurulum</span>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-[#1C1E21] leading-snug">Teslimat Şehrinizi Seçin</h2>
+      <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+        Atölyeden doğrudan evinize ücretsiz nakliye ve montaj dahil net fiyatları görebilmek için lütfen teslimat yapılacak şehri veya bölgeyi seçin.
+      </p>
+
+      <div class="mt-5">
+        <label class="block text-xs font-bold text-gray-700 mb-2">Hizmet Verdiğimiz Şehir ve Bölgeler</label>
+        <select id="city-select-input" class="w-full border-2 border-gray-200 focus:border-[#1C1E21] rounded-2xl px-4 py-3.5 text-sm font-bold text-[#1C1E21] bg-gray-50 focus:bg-white focus:outline-none transition">
+          <option value="" disabled selected>Şehir / Bölge Seçiniz...</option>
+          <optgroup label="1. Bölge Teslimat Ağı">
+            <option value="İstanbul (Genel)">İstanbul (Genel)</option>
+            <option value="Kocaeli">Kocaeli</option>
+            <option value="Sakarya">Sakarya</option>
+          </optgroup>
+          <optgroup label="2. Bölge Teslimat Ağı">
+            <option value="İstanbul - Silivri">İstanbul - Silivri</option>
+            <option value="İstanbul - Çatalca">İstanbul - Çatalca</option>
+            <option value="Bursa">Bursa</option>
+            <option value="Tekirdağ">Tekirdağ</option>
+            <option value="Edirne">Edirne</option>
+            <option value="Kırklareli">Kırklareli</option>
+            <option value="Yalova">Yalova</option>
+          </optgroup>
+          <optgroup label="3. Bölge Teslimat Ağı">
+            <option value="Ankara">Ankara</option>
+            <option value="İzmir">İzmir</option>
+            <option value="Afyonkarahisar">Afyonkarahisar</option>
+            <option value="Balıkesir">Balıkesir</option>
+            <option value="Bilecik">Bilecik</option>
+            <option value="Bolu">Bolu</option>
+            <option value="Çanakkale">Çanakkale</option>
+            <option value="Düzce">Düzce</option>
+            <option value="Eskişehir">Eskişehir</option>
+            <option value="Kırıkkale">Kırıkkale</option>
+            <option value="Kütahya">Kütahya</option>
+            <option value="Manisa">Manisa</option>
+          </optgroup>
+          <optgroup label="4. Bölge Teslimat Ağı">
+            <option value="Antalya">Antalya</option>
+            <option value="Aksaray">Aksaray</option>
+            <option value="Aydın">Aydın</option>
+            <option value="Burdur">Burdur</option>
+            <option value="Denizli">Denizli</option>
+            <option value="Isparta">Isparta</option>
+            <option value="Kayseri">Kayseri</option>
+            <option value="Kırşehir">Kırşehir</option>
+            <option value="Konya">Konya</option>
+            <option value="Muğla">Muğla</option>
+            <option value="Nevşehir">Nevşehir</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <p id="city-error" class="hidden text-xs font-bold text-red-600 mt-2">Lütfen listeden bir şehir veya bölge seçin.</p>
+
+      <button onclick="confirmCitySelection()" class="w-full mt-5 bg-[#1C1E21] hover:bg-amber-700 text-white font-bold py-4 rounded-2xl text-sm transition shadow-lg">
+        Fiyatları Göster →
+      </button>
+
+      <div class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500 text-center leading-relaxed">
+        * Kurulum ve nakliye ekibimiz yalnızca yukarıda listelenen il ve bölgelere teslimat yapmaktadır.
+      </div>
+    </div>
+  </div>
+
+  <!-- Üst Güven Bandı -->
+  <div class="bg-[#1C1E21] text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-center items-center gap-x-7 gap-y-1 text-center font-medium">
+      <span>💳 Kapıda Ödeme</span>
+      <span>🗓️ Peşin Fiyatına 3 Taksit</span>
+      <span>🚚 Ücretsiz Nakliye & Montaj</span>
+      <span>🛡️ 2 Yıl Parça Garantisi</span>
+      <span class="text-amber-400 font-bold">📞 0551 346 62 29</span>
+    </div>
+  </div>
+
+  <!-- Üst Menü (Header) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-[#1C1E21] text-amber-400 rounded-xl flex items-center justify-center font-extrabold text-xl shrink-0">R</div>
+        <div>
+          <span class="block font-extrabold text-base sm:text-lg tracking-tight text-[#1C1E21] leading-none">RANZA ATÖLYESİ</span>
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-gray-500 uppercase">Çelik Destekli Ahşap Sistemler</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-700">
+        <a href="#modeller" class="hover:text-amber-700 transition">Modellerimiz</a>
+        <a href="#ozellikler" class="hover:text-amber-700 transition">Neden Çelik Destek?</a>
+        <a href="#teslimat-bolgeleri" class="hover:text-amber-700 transition">Teslimat Bölgeleri</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Seçili Şehir Rozeti (Tıklanınca Şehir Değiştirilir) -->
+        <button onclick="openCityGate()" class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 text-amber-950 px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-amber-100 transition" title="Teslimat Şehrini Değiştir">
+          <span>📍</span>
+          <span id="header-city-label">Şehir Seç</span>
+          <span class="text-[10px] underline ml-0.5 text-amber-700">Değiştir</span>
+        </button>
+
+        <a id="header-wa-btn" href="https://wa.me/905513466229" target="_blank" class="bg-[#1C1E21] hover:bg-emerald-700 text-white px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+          WhatsApp Sipariş
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Alanı -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-950 text-xs font-bold px-3.5 py-1.5 rounded-full">
+          <span>ATÖLYEDEN DOĞRUDAN EVİNİZE</span>
+          <span>•</span>
+          <span id="hero-city-badge">SEÇİLİ BÖLGEYE ÜCRETSİZ KURULUM</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#1C1E21] tracking-tight leading-[1.12]">
+          Çelik Destekli Ahşap Ranzalar: <span class="text-amber-700">Güvenli ve Uzun Ömürlü</span>
+        </h1>
+
+        <p class="text-gray-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Sallanma ve gıcırdama yapmayan gizli çelik konstrüksiyon iskeleti, 4 çekmeceli merdiveni, tekerlekli yavru yatağı ve çocuğunuzun odasına özel renk seçenekleriyle tanışın. <strong>Kapıda ödeme ve ücretsiz montaj</strong> ile teslim ediyoruz.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <a href="#modeller" class="bg-[#1C1E21] hover:bg-gray-800 text-white px-7 py-4 rounded-2xl font-bold text-sm transition">
+            Modelleri & Renkleri İncele ↓
+          </a>
+          <button onclick="openWheelModal()" class="bg-white border-2 border-amber-300 hover:bg-amber-50 text-amber-950 px-6 py-4 rounded-2xl font-bold text-sm transition flex items-center gap-2">
+            🎁 İndirim Çarkını Çevir
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-[#23262A] p-4 rounded-3xl shadow-2xl">
+          <img src="kalpli-ahsap-beyaz.png" alt="Kalpli Yavrulu Ranza" class="w-full h-80 sm:h-96 object-cover rounded-2xl bg-gray-800">
+          <div class="mt-4 flex items-center justify-between text-white px-2">
+            <div>
+              <p class="text-xs text-amber-400 font-bold uppercase">En Çok Tercih Edilen Model</p>
+              <p class="font-bold text-sm">Kalpli Yavrulu & Çekmeceli Ranza</p>
+            </div>
+            <span class="text-xs bg-white/10 px-3 py-1.5 rounded-lg font-semibold">3 Yataklı Sistem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürün Kataloğu -->
+  <section id="modeller" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1C1E21]">Ranza Modellerimiz</h2>
+        <p class="text-gray-500 text-sm mt-1">
+          Şu an <strong id="catalog-city-text" class="text-[#1C1E21]">seçili şehriniz</strong> için nakliye ve montaj dahil net fiyatları görüntülüyorsunuz.
+        </p>
+      </div>
+      <button onclick="openCityGate()" class="self-start sm:self-auto text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl hover:bg-amber-100 transition">
+        📍 Farklı Şehir Seç
+      </button>
+    </div>
+
+    <!-- Ürün Kartları -->
+    <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Neden Çelik Destek? -->
+  <section id="ozellikler" class="bg-[#1C1E21] text-white py-16 px-4 sm:px-6 mt-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Neden Çelik Destekli Ahşap Ranza?</h2>
+        <p class="text-gray-400 text-sm mt-2">Ahşabın sıcak görünümünü gizli çelik konstrüksiyon sağlamlığıyla birleştiriyoruz.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-[#26292E] p-6 rounded-2xl border border-white/5">
+          <div class="text-amber-400 font-extrabold text-base mb-2">01. Gizli Çelik İskelet</div>
+          <p class="text-gray-300 text-sm leading-relaxed">Yatak taşıyıcı profillerinde çelik destek barları kullanılır; sallanma, esneme veya gıcırdama yapmaz.</p>
+        </div>
+        <div class="bg-[#26292E] p-6 rounded-2xl border border-white/5">
+          <div class="text-amber-400 font-extrabold text-base mb-2">02. 3 Yatak + 4 Çekmece</div>
+          <p class="text-gray-300 text-sm leading-relaxed">Alt tekerlekli yavru yatak ve basamak içi kapaklı dolaplarla çocuk odasında maksimum alan kazandırır.</p>
+        </div>
+        <div class="bg-[#26292E] p-6 rounded-2xl border border-white/5">
+          <div class="text-amber-400 font-extrabold text-base mb-2">03. Kapıda Ödeme Güvencesi</div>
+          <p class="text-gray-300 text-sm leading-relaxed">Ürününüz kapınıza gelip kurulumu tamamlandıktan sonra güvenli ödeme veya 3 taksit imkanından yararlanın.</p>
+        </div>
+        <div class="bg-[#26292E] p-6 rounded-2xl border border-white/5">
+          <div class="text-amber-400 font-extrabold text-base mb-2">04. Ücretsiz Kurulum</div>
+          <p class="text-gray-300 text-sm leading-relaxed">Kendi sevkiyat ve uzman montaj ekibimiz ek ücret talep etmeden odanıza kurulumu yapar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teslimat Bölgeleri Bilgilendirme -->
+  <section id="teslimat-bolgeleri" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-10">
+      <h3 class="text-xl sm:text-2xl font-extrabold text-[#1C1E21]">Hizmet Verdiğimiz Teslimat & Kurulum Bölgeleri</h3>
+      <p class="text-xs sm:text-sm text-gray-500 mt-1">Ürünlerimizi kargoya vermiyor, kendi nakliye ve montaj ekibimizle aşağıdaki illere bizzat teslim edip kuruyoruz:</p>
+      
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 text-xs">
+        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100">
+          <span class="font-extrabold text-[#1C1E21] block mb-1">1. Bölge Ağı</span>
+          <p class="text-gray-600 leading-relaxed">İstanbul (Genel), Kocaeli, Sakarya</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100">
+          <span class="font-extrabold text-[#1C1E21] block mb-1">2. Bölge Ağı</span>
+          <p class="text-gray-600 leading-relaxed">Silivri, Çatalca, Bursa, Tekirdağ, Edirne, Kırklareli, Yalova</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100">
+          <span class="font-extrabold text-[#1C1E21] block mb-1">3. Bölge Ağı</span>
+          <p class="text-gray-600 leading-relaxed">Ankara, İzmir, Afyonkarahisar, Balıkesir, Bilecik, Bolu, Çanakkale, Düzce, Eskişehir, Kırıkkale, Kütahya, Manisa</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100">
+          <span class="font-extrabold text-[#1C1E21] block mb-1">4. Bölge Ağı</span>
+          <p class="text-gray-600 leading-relaxed">Antalya, Aksaray, Aydın, Burdur, Denizli, Isparta, Kayseri, Kırşehir, Konya, Muğla, Nevşehir</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sipariş Detay Modalı -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeOrderModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      <span class="text-xs font-bold text-amber-700 uppercase">Hızlı Sipariş & Bilgi</span>
+      <h3 id="modal-title" class="text-2xl font-extrabold text-[#1C1E21] mt-1">Kalpli Yavrulu Ranza</h3>
+      <div class="mt-2 flex items-center gap-2">
+        <span id="modal-price" class="text-xl font-extrabold text-emerald-700"></span>
+        <span id="modal-city-tag" class="text-xs font-bold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg"></span>
+      </div>
+      <p id="modal-desc" class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed"></p>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Seçilen Renk Kombinasyonu</label>
+          <select id="modal-color" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#1C1E21]">
+            <option value="Beyaz & Ahşap">Beyaz & Ahşap</option>
+            <option value="Beyaz & Sarı">Beyaz & Sarı</option>
+            <option value="Ahşap Gövde & Beyaz">Ahşap Gövde & Beyaz</option>
+            <option value="Antrasit & Ahşap">Antrasit & Ahşap</option>
+            <option value="Beyaz & Kırmızı">Beyaz & Kırmızı</option>
+            <option value="Koyu Antrasit & Ahşap">Koyu Antrasit & Ahşap</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Yatak Ölçüsü</label>
+          <select id="modal-size" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#1C1E21]">
+            <option value="90x190 cm (Standart)">90x190 cm (Standart)</option>
+            <option value="90x200 cm">90x200 cm</option>
+            <option value="100x200 cm">100x200 cm</option>
+            <option value="Özel Ölçü">Odaya Özel Ölçü</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="sendWhatsAppOrder()" class="w-full mt-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl text-sm transition shadow-lg">
+        WhatsApp ile Sipariş Oluştur →
+      </button>
+    </div>
+  </div>
+
+  <!-- İndirim Çarkı Modalı -->
+  <div id="wheel-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative shadow-2xl">
+      <button onclick="closeWheelModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      <h3 class="text-2xl font-extrabold text-[#1C1E21]">Şans Çarkını Çevir!</h3>
+      <p class="text-xs text-gray-500 mt-1">Siparişinde geçerli anında indirim kuponunu yakala.</p>
+      
+      <div class="relative w-56 h-56 mx-auto my-6">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10 text-2xl">🔻</div>
+        <div id="wheel-disc" class="wheel-spin w-full h-full rounded-full border-8 border-[#1C1E21] overflow-hidden relative shadow-xl" style="background: conic-gradient(#1C1E21 0deg 90deg, #D97706 90deg 180deg, #374151 180deg 270deg, #059669 270deg 360deg);">
+          <span class="absolute top-7 left-7 text-white font-extrabold text-xs -rotate-45">500 TL</span>
+          <span class="absolute top-7 right-7 text-white font-extrabold text-xs rotate-45">750 TL</span>
+          <span class="absolute bottom-7 right-7 text-white font-extrabold text-xs -rotate-45">Ücretsiz Yastık</span>
+          <span class="absolute bottom-7 left-7 text-white font-extrabold text-xs rotate-45">400 TL</span>
+        </div>
+      </div>
+
+      <div id="wheel-result" class="hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+        <p class="text-xs text-amber-900 font-bold">Tebrikler! Kazandığınız Kod: <span class="underline font-extrabold">ATOLYE500</span> (Sipariş mesajında belirtin)</p>
+      </div>
+
+      <button id="spin-btn" onclick="spinWheel()" class="w-full bg-[#1C1E21] hover:bg-gray-800 text-white font-bold py-3.5 rounded-2xl text-sm transition">
+        Çarkı Çevir
+      </button>
+    </div>
+  </div>
+
+  <!-- Sağ Alt Sabit Çark Butonu -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+    <button onclick="openWheelModal()" class="bg-[#1C1E21] text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2 hover:scale-105 transition">
+      <span class="text-lg">🎁</span>
+      <span class="text-xs font-extrabold">İndirim Çarkı</span>
+    </button>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "905513466229";
+
+    // ŞEHİR / BÖLGE FİYAT HARİTASI (Kalpli Yavrulu Ranza)
+    const CITY_PRICES = {
+      // 13.900 TL Bölgesi
+      "İstanbul (Genel)": 13900,
+      "Sakarya": 13900,
+      "Kocaeli": 13900,
+
+      // 14.900 TL Bölgesi
+      "Tekirdağ": 14900,
+      "Edirne": 14900,
+      "Bursa": 14900,
+      "Yalova": 14900,
+      "Kırklareli": 14900,
+      "İstanbul - Silivri": 14900,
+      "İstanbul - Çatalca": 14900,
+
+      // 18.500 TL Bölgesi
+      "İzmir": 18500,
+      "Ankara": 18500,
+      "Afyonkarahisar": 18500,
+      "Bolu": 18500,
+      "Balıkesir": 18500,
+      "Bilecik": 18500,
+      "Çanakkale": 18500,
+      "Düzce": 18500,
+      "Eskişehir": 18500,
+      "Kırıkkale": 18500,
+      "Kütahya": 18500,
+      "Manisa": 18500,
+
+      // 19.500 TL Bölgesi
+      "Antalya": 19500,
+      "Denizli": 19500,
+      "Muğla": 19500,
+      "Aydın": 19500,
+      "Burdur": 19500,
+      "Isparta": 19500,
+      "Konya": 19500,
+      "Kayseri": 19500,
+      "Nevşehir": 19500,
+      "Kırşehir": 19500,
+      "Aksaray": 19500
+    };
+
+    // ÜRÜN LİSTESİ VE RENK VARYANTLARI
+    const PRODUCTS = [
+      {
+        id: "kalpli-yavrulu",
+        name: "Kalpli Yavrulu Ranza",
+        badge: "Çok Satan • 3 Yataklı",
+        description: "Gizli çelik konstrüksiyon destekli, tekerlekli alt yavru yataklı, orta kitaplık bölmeli ve 4 adet kapaklı çekmeceli merdivenli özel tasarım ranza.",
+        variants: [
+          { name: "Beyaz & Ahşap", hex: "#C89D6C", img: "kalpli-ahsap-beyaz.png" },
+          { name: "Beyaz & Sarı", hex: "#EAB308", img: "kalpli-sari-beyaz.png" },
+          { name: "Ahşap Gövde & Beyaz", hex: "#8B5A2B", img: "kalpli-ahsap-govde-beyaz.png" },
+          { name: "Antrasit & Ahşap", hex: "#374151", img: "kalpli-antrasit-ahsap.png" },
+          { name: "Beyaz & Kırmızı", hex: "#DC2626", img: "kalpli-kirmizi-beyaz.png" },
+          { name: "Koyu Antrasit & Ahşap", hex: "#1F2937", img: "kalpli-koyu-antrasit.png" }
+        ]
+      }
+    ];
+
+    let selectedCity = localStorage.getItem("ranza_selected_city") || "";
+    let activeVariantIndex = 0;
+
+    function formatTL(amount) {
+      return amount.toLocaleString("tr-TR") + " TL";
+    }
+
+    function openCityGate() {
+      document.getElementById("city-gate-modal").classList.remove("hidden");
+      if (selectedCity) {
+        document.getElementById("city-select-input").value = selectedCity;
+      }
+    }
+
+    function confirmCitySelection() {
+      const selectEl = document.getElementById("city-select-input");
+      const errorEl = document.getElementById("city-error");
+      if (!selectEl.value || !CITY_PRICES[selectEl.value]) {
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      errorEl.classList.add("hidden");
+      selectedCity = selectEl.value;
+      localStorage.setItem("ranza_selected_city", selectedCity);
+      document.getElementById("city-gate-modal").classList.add("hidden");
+      updateUIForCity();
+    }
+
+    function updateUIForCity() {
+      if (!selectedCity || !CITY_PRICES[selectedCity]) {
+        openCityGate();
+        return;
+      }
+      document.getElementById("city-gate-modal").classList.add("hidden");
+      document.getElementById("header-city-label").innerText = selectedCity;
+      document.getElementById("hero-city-badge").innerText = selectedCity.toUpperCase() + " ÜCRETSİZ KURULUM";
+      document.getElementById("catalog-city-text").innerText = selectedCity;
+
+      const waMsg = `Merhaba Ranza Atölyesi, ${selectedCity} teslimatı için ranza modelleri hakkında bilgi almak istiyorum.`;
+      document.getElementById("header-wa-btn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+      renderProducts();
+    }
+
+    function selectVariant(vIndex) {
+      activeVariantIndex = vIndex;
+      const product = PRODUCTS[0];
+      const variant = product.variants[vIndex];
+      document.getElementById("card-img-0").src = variant.img;
+      document.getElementById("card-variant-name-0").innerText = variant.name;
+
+      document.querySelectorAll(".swatch-btn").forEach((btn, idx) => {
+        if (idx === vIndex) {
+          btn.classList.add("ring-2", "ring-offset-2", "ring-[#1C1E21]", "scale-110");
+        } else {
+          btn.classList.remove("ring-2", "ring-offset-2", "ring-[#1C1E21]", "scale-110");
+        }
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const price = CITY_PRICES[selectedCity] || 13900;
+
+      grid.innerHTML = PRODUCTS.map((p) => {
+        const currentVariant = p.variants[activeVariantIndex];
+        return `
+        <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col md:col-span-2 lg:col-span-2">
+          <div class="grid sm:grid-cols-12 h-full">
+            <div class="sm:col-span-6 relative bg-gray-100 min-h-[280px]">
+              <img id="card-img-0" src="${currentVariant.img}" alt="${p.name}" class="w-full h-full object-cover">
+              <span class="absolute top-3.5 left-3.5 bg-[#1C1E21] text-white text-[11px] font-bold px-3 py-1 rounded-full">${p.badge}</span>
+            </div>
+            <div class="sm:col-span-6 p-6 flex flex-col justify-between">
+              <div>
+                <h3 class="font-extrabold text-xl text-[#1C1E21]">${p.name}</h3>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">${p.description}</p>
+
+                <!-- Renk Seçici -->
+                <div class="mt-4">
+                  <span class="block text-[11px] font-bold text-gray-500 uppercase">Renk Seçeneği: <strong id="card-variant-name-0" class="text-[#1C1E21] capitalize">${currentVariant.name}</strong></span>
+                  <div class="flex flex-wrap gap-2.5 mt-2">
+                    ${p.variants.map((v, idx) => `
+                      <button onclick="selectVariant(${idx})" title="${v.name}" class="swatch-btn w-7 h-7 rounded-full border border-gray-300 transition ${idx === activeVariantIndex ? 'ring-2 ring-offset-2 ring-[#1C1E21] scale-110' : ''}" style="background-color: ${v.hex};"></button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-gray-100">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <span class="block text-[11px] font-bold text-emerald-700">📍 ${selectedCity} Teslimat Fiyatı</span>
+                    <span class="text-2xl font-extrabold text-[#1C1E21]">${formatTL(price)}</span>
+                  </div>
+                  <span class="text-[11px] font-bold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg">Nakliye & Montaj Dahil</span>
+                </div>
+                <button onclick="openOrderModal()" class="w-full bg-[#1C1E21] hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl transition">
+                  Sipariş Oluştur & Bilgi Al →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        `;
+      }).join("");
+    }
+
+    function openOrderModal() {
+      const product = PRODUCTS[0];
+      const price = CITY_PRICES[selectedCity];
+      const currentVariant = product.variants[activeVariantIndex];
+
+      document.getElementById("modal-title").innerText = product.name;
+      document.getElementById("modal-price").innerText = formatTL(price);
+      document.getElementById("modal-city-tag").innerText = "📍 " + selectedCity + " (Kurulum Dahil)";
+      document.getElementById("modal-desc").innerText = product.description;
+      document.getElementById("modal-color").value = currentVariant.name;
+      document.getElementById("order-modal").classList.remove("hidden");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("order-modal").classList.add("hidden");
+    }
+
+    function sendWhatsAppOrder() {
+      const product = PRODUCTS[0];
+      const price = formatTL(CITY_PRICES[selectedCity]);
+      const color = document.getElementById("modal-color").value;
+      const size = document.getElementById("modal-size").value;
+
+      const msg = `Merhaba Ranza Atölyesi,\n*Teslimat Şehri:* ${selectedCity}\n*Model:* ${product.name}\n*Bölge Fiyatı:* ${price} (Nakliye & Montaj Dahil)\n*Renk:* ${color}\n*Ölçü:* ${size}\nKapıda ödeme ve teslimat tarihi hakkında bilgi alabilir miyim?`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // İndirim Çarkı
+    let spun = false;
+    function openWheelModal() { document.getElementById("wheel-modal").classList.remove("hidden"); }
+    function closeWheelModal() { document.getElementById("wheel-modal").classList.add("hidden"); }
+    function spinWheel() {
+      if (spun) return;
+      spun = true;
+      document.getElementById("wheel-disc").style.transform = "rotate(1485deg)";
+      setTimeout(() => {
+        document.getElementById("wheel-result").classList.remove("hidden");
+        document.getElementById("spin-btn").innerText = "Kuponunuz Hazır!";
+      }, 4000);
+    }
+
+    // Sayfa açılışında kayıtlı şehir varsa yükle, yoksa seçim penceresini aç
+    updateUIForCity();
+  </script>
+</body>
+</html>
